@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HIM | Order Tracking</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      background: #0f0f0f;
+      color: gold;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 5rem;
+    }
+
+    .tracking-box {
+      background: #1a1a1a;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.05);
+    }
+
+    .tracking-box h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .tracking-box input {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      background: #222;
+      border: none;
+      border-radius: 5px;
+      color: white;
+    }
+
+    .tracking-box button {
+      width: 100%;
+      padding: 0.8rem;
+      background: gold;
+      border: none;
+      font-weight: bold;
+      color: #111;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .tracking-result {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #111;
+      border-left: 5px solid gold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="tracking-box">
+    <h2>Track Your Order 🛒</h2>
+    <input type="text" id="orderInput" placeholder="Enter your Order Number" />
+    <button onclick="trackOrder()">Check Status</button>
+    <div class="tracking-result" id="trackingResult">
+      <p><strong>Status:</strong> <span id="statusText">Delivered</span></p>
+    </div>
+  </div>
+
+  <script>
+    function trackOrder() {
+      const orderNo = document.getElementById('orderInput').value.trim();
+      const resultBox = document.getElementById('trackingResult');
+      const statusText = document.getElementById('statusText');
+
+      if (orderNo === '') {
+        alert('Please enter an order number.');
+        return;
+      }
+
+      // Fake demo logic (you can connect to real DB later)
+      let status = 'In Progress';
+      if (orderNo === '1234') status = 'Delivered';
+      else if (orderNo === '5678') status = 'Shipped';
+      else if (orderNo === '9999') status = 'Cancelled';
+
+      statusText.textContent = status;
+      resultBox.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

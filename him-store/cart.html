@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HIM | Your Cart</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      background: #111;
+      color: gold;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .cart-item {
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-checkout {
+      display: block;
+      width: 100%;
+      background: gold;
+      color: black;
+      padding: 1rem;
+      border: none;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 2rem;
+    }
+
+    .btn-checkout:hover {
+      background: #e6c200;
+    }
+  </style>
+</head>
+<body>
+  <h2>Your HIM Cart 🛒</h2>
+  <div id="cartItems"></div>
+  <div class="total">Total: ₦<span id="totalAmount">0</span></div>
+  <button class="btn-checkout" onclick="checkout()">Checkout</button>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartItemsDiv = document.getElementById('cartItems');
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartItemsDiv.innerHTML = "<p>Your cart is empty.</p>";
+    } else {
+      cart.forEach((item) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        itemDiv.innerHTML = `
+          <span>${item.name}</span>
+          <span>₦${item.price.toLocaleString()}</span>
+        `;
+        cartItemsDiv.appendChild(itemDiv);
+        total += item.price;
+      });
+
+      document.getElementById('totalAmount').textContent = total.toLocaleString();
+    }
+  </script>
+
+  <!-- Paystack Script -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script>
+    function checkout() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+      var handler = PaystackPop.setup({
+        key: 'pk_test_xxxxxxxxxxxxxxxxxxxxx', // 🔁 Replace this with your real Paystack test public key
+        email: 'customer@example.com',
+        amount: total * 100, // in Kobo
+        currency: 'NGN',
+        ref: '' + Math.floor(Math.random() * 1000000000 + 1),
+        callback: function(response) {
+          alert('✅ Payment successful! Ref: ' + response.reference);
+          localStorage.removeItem('cart');
+          window.location.reload();
+        },
+        onClose: function() {
+          alert('❌ Transaction canceled');
+        }
+      });
+
+      handler.openIframe();
+    }
+  </script>
+</body>
+</html>

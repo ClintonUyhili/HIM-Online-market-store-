@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HIM | High Impact Merch</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #111;
+      color: gold;
+    }
+
+    nav {
+      background: #000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 2px 10px rgba(255, 215, 0, 0.1);
+    }
+
+    nav a {
+      color: gold;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .hero img {
+      width: 100px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin: 0.5rem 0;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero a {
+      background: gold;
+      color: black;
+      padding: 1rem 2rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .section {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .products-preview {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .product-card {
+      background: #1a1a1a;
+      width: 220px;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.05);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 8px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .product-card h3 {
+      margin: 0.5rem 0 0.2rem;
+    }
+
+    .product-card p {
+      margin: 0;
+    }
+
+    .about, .why, .testimonials {
+      max-width: 800px;
+      margin: auto;
+      color: #ccc;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .testimonial {
+      background: #1c1c1c;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 8px;
+      color: #eee;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #000;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="order-tracking.html">Track Order</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="images/HIM brand.png" alt="HIM Logo" width="20" />
+    <h1>HIM</h1>
+    <p>High Impact Merch — Clothing with Royal Vibes</p>
+    <a href="products.html">Shop Now</a>
+  </section>
+
+ <!-- Featured Products -->
+<section class="section">
+  <h2>Featured Products</h2>
+  <div class="products-preview">
+    <div class="product-card">
+      <img src="images/product1.jpg" alt="Gold Tee" />
+      <h3>Gold Tee</h3>
+      <p>₦12,000</p>
+    </div>
+    <div class="product-card">
+      <img src="images/product2.jpg" alt="Luxury Hoodie" />
+      <h3>Luxury Hoodie</h3>
+      <p>₦25,000</p>
+    </div>
+    <div class="product-card">
+      <img src="images/product3.jpg" alt="Crown Cap" />
+      <h3>Crown Cap</h3>
+      <p>₦8,500</p>
+    </div>
+    <div class="product-card">
+      <img src="images/product4.jpg" alt="Black Royal Set" />
+      <h3>Black Royal Set</h3>
+      <p>₦30,000</p>
+    </div>
+    <div class="product-card">
+      <img src="images/product5.jpg" alt="Royal Joggers" />
+      <h3>Royal Joggers</h3>
+      <p>₦18,500</p>
+    </div>
+    <div class="product-card">
+      <img src="images/product6.jpg" alt="White Signature Tee" />
+      <h3>White Signature Tee</h3>
+      <p>₦11,000</p>
+    </div>
+    <div class="product-card">
+      <img src="images/product7.jpg" alt="Gold Chain Set" />
+      <h3>Gold Chain Set</h3>
+      <p>₦20,000</p>
+    </div>
+    <div class="product-card">
+      <img src="images/product8.jpg" alt="Black Crown Hoodie" />
+      <h3>Black Crown Hoodie</h3>
+      <p>₦26,000</p>
+    </div>
+  </div>
+  <p style="margin-top: 1rem;"><a href="products.html" style="color: gold; text-decoration: underline;">View All Products</a></p>
+</section>
+
+  <!-- About HIM -->
+  <section class="section about">
+    <h2>About HIM</h2>
+    <p>
+      HIM (High Impact Merch) is more than fashion — it’s a movement.  
+      Our designs reflect royalty, power, and confidence. Whether you rock a tee, a cap, or a full set, you're not just wearing a brand — you're wearing a message.  
+      Bold. Luxurious. HIM.
+    </p>
+  </section>
+
+  <!-- Why Choose HIM -->
+  <section class="section why">
+    <h2>Why Choose HIM?</h2>
+    <p>
+      ✨ Premium quality fabrics <br/>
+      👑 Designs made for kings and queens <br/>
+      🇳🇬 Proudly made in Nigeria <br/>
+      💥 Bold branding that commands respect <br/>
+      💯 Trusted by over 200 loyal customers
+    </p>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial">"Wearing HIM gave me confidence on stage. I felt like a king!" –Siickest Zhilengx.</div>
+    <div class="testimonial">"The quality is unmatched. Everyone kept asking where I bought my hoodie!" – Queen Eve.</div>
+    <div class="testimonial">"Fast delivery, great service, and premium feels. HIM is worth every naira." – Clinton Uyhili.</div>
+  </section>
+
+<footer>
+  <p>&copy; 2025 HIM Clothing | High Impact Merch. All rights reserved.</p>
+  <p>Follow us:</p>
+  <p>
+    <a href="https://www.facebook.com/HighImpactMerch" target="_blank" style="color: gold; margin: 0 10px;">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://www.instagram.com/HighImpactMerch" target="_blank" style="color: gold; margin: 0 10px;">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.tiktok.com/@HighImpactMerch" target="_blank" style="color: gold; margin: 0 10px;">
+      <i class="fab fa-tiktok"></i>
+    </a>
+  </p>
+</footer>
+
+</body>
+</html>
